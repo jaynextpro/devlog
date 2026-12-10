@@ -1,0 +1,7 @@
+one:
+  post: published
+  tag: rails
+
+two:
+  post: other_user
+  tag: javascript

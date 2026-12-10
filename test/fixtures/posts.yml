@@ -1,0 +1,19 @@
+published:
+  user: one
+  title: Turbo Frames vs. Streams
+  body: A published post.
+  status: 1
+  published_at: <%= 1.day.ago.to_fs(:db) %>
+
+draft:
+  user: one
+  title: Work in progress
+  body: Not visible to others.
+  status: 0
+
+other_user:
+  user: two
+  title: Closures explained
+  body: Another published post.
+  status: 1
+  published_at: <%= 2.days.ago.to_fs(:db) %>

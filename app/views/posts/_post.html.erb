@@ -1,0 +1,15 @@
+<article id="<%= dom_id(post) %>" class="post-card">
+  <% if post.cover.attached? %>
+    <%= image_tag post.cover.variant(resize_to_limit: [ 480, 270 ]), alt: "", class: "cover" %>
+  <% end %>
+  <div>
+    <h2><%= link_to post.title, post %></h2>
+    <p class="muted">
+      <%= post.user.display_name %> ·
+      <%= post.published_at ? time_ago_in_words(post.published_at) + " ago" : post.status %>
+      <% if post.video.attached? %>· <span class="badge">video</span><% end %>
+    </p>
+    <p><%= truncate(post.body, length: 160) %></p>
+    <%= render "posts/tags", post: post %>
+  </div>
+</article>

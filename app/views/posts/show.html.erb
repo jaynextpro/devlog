@@ -1,0 +1,55 @@
+<% content_for :title, @post.title %>
+
+<article class="post">
+  <h1><%= @post.title %></h1>
+  <p class="muted">
+    <%= @post.user.display_name %> · <%= @post.status %>
+    <% if @post.published_at %>· <%= l @post.published_at, format: :long %><% end %>
+  </p>
+  <%= render "posts/tags", post: @post %>
+
+  <% if @post.cover.attached? %>
+    <%= image_tag @post.cover.variant(resize_to_limit: [ 960, 540 ]), alt: "", class: "cover-large" %>
+  <% end %>
+
+  <% if @post.video.attached? %>
+    <video controls preload="metadata" class="video" src="<%= url_for(@post.video) %>"></video>
+  <% end %>
+
+  <div class="body"><%= simple_format(@post.body) %></div>
+
+  <div class="actions">
+    <span><%= pluralize(@post.likes.count, "like") %></span>
+    <% if authenticated? && @post.published? %>
+      <% if @post.likes.exists?(user: Current.user) %>
+        <%= button_to "Unlike", post_like_path(@post), method: :delete %>
+      <% else %>
+        <%= button_to "Like", post_like_path(@post) %>
+      <% end %>
+    <% end %>
+    <% if authenticated? && @post.user == Current.user %>
+      <%= link_to "Edit", edit_post_path(@post) %>
+      <%= button_to "Delete", @post, method: :delete, form: { data: { turbo_confirm: "Delete this post?" } } %>
+    <% end %>
+  </div>
+</article>
+
+<section class="comments">
+  <h2><%= pluralize(@post.comments.size, "comment") %></h2>
+  <% @post.comments.includes(:user).order(:created_at).each do |comment| %>
+    <div id="<%= dom_id(comment) %>" class="comment">
+      <p><strong><%= comment.user.display_name %></strong> <span class="muted"><%= time_ago_in_words(comment.created_at) %> ago</span></p>
+      <%= simple_format(comment.body) %>
+      <% if authenticated? && comment.user == Current.user %>
+        <%= button_to "Delete", post_comment_path(@post, comment), method: :delete, class: "link-button" %>
+      <% end %>
+    </div>
+  <% end %>
+
+  <% if authenticated? && @post.published? %>
+    <%= form_with model: [ @post, Comment.new ] do |f| %>
+      <%= f.text_area :body, rows: 3, required: true, placeholder: "Add a comment" %>
+      <%= f.submit "Comment" %>
+    <% end %>
+  <% end %>
+</section>

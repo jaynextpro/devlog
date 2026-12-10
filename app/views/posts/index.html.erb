@@ -1,0 +1,10 @@
+<% content_for :title, @tag ? "##{@tag.name}" : "Posts" %>
+
+<h1><%= @tag ? "Posts tagged ##{@tag.name}" : "Latest posts" %></h1>
+
+<%# Phase 0 exercise: the plain-JS list you build will render into this element. %>
+<div id="js-posts"></div>
+
+<div id="posts" class="post-list">
+  <%= render(@posts) || tag.p("No posts yet.", class: "muted") %>
+</div>

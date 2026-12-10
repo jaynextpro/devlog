@@ -1,0 +1,4 @@
+one:
+  post: published
+  user: two
+  body: Nice post!
