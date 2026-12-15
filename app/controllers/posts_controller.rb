@@ -7,10 +7,24 @@ class PostsController < ApplicationController
   # Phase 0 exercise: this action only answers HTML today.
   # Your job is to make GET /posts.json return the published posts.
   def index
-    @posts = Post.visible.newest_first.includes(:user, :tags).with_attached_cover
+    sleep(6)
+
+    @posts = Post.visible
+                  .newest_first
+                  .includes(:user, :tags)
+                  .with_attached_cover
+    
+    respond_to do |format|
+      format.html
+      format.json {render json: @posts }
+    end
   end
 
   def show
+    respond_to do |format|
+      format.html
+      format.json { render json: @post }
+    end
   end
 
   def new
